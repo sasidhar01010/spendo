@@ -17,7 +17,9 @@ Track every rupee you spend, on your phone and laptop. Sign in with Google and y
 - **Price in work time:** amounts shown as working time (from your average income) and as days of saving for your nearest goal.
 - **Spendo Wrapped:** a monthly or yearly recap in swipeable cards, with a hide-amounts option and save-as-image.
 - **Goals planner:** add what you're saving for, the cost and a date. Spendo works out your real average month, the monthly amount each goal needs, and whether it fits. If it doesn't, it suggests specific changes from your own habits; you switch each one on or off and resize it, then turn the plan into budgets. Also: a what-if slider for the date, savings history, and whether you're ahead of or behind schedule. All on-device arithmetic, no AI.
-- **Accounts, categories and income.**
+- **Accounts, categories and optional subcategories.** Home shows what you spent from each account in the month you're viewing. The add screen has a Category button (required, pre-filled with your likely choice) and a Subcategory button (optional, specific to that category).
+- **Saved and invested:** a third entry type with its own categories. It never counts as spending, it does reduce what's safe to spend, and it can count towards a goal. The Savings tab shows what you've put in.
+- **Move entries in bulk:** select entries in the Timeline and move them to a category and subcategory.
 - **CSV import and export, plus a full JSON backup.**
 - **Google or GitHub sign-in**, private per user via row-level security.
 - **Installable and works offline:** entries made offline sync when you reconnect.
@@ -84,6 +86,11 @@ If `config.js` is empty, the app runs in "this device only" mode and saves to th
 ## How sync works
 
 The app keeps your data on the device first, so it is instant and works offline. It also remembers the last state it confirmed with the server. After every change it sends only the rows that differ: an upsert for new or edited rows, and a delete for removed ones. It pulls fresh data when the app comes back into view and once a minute while open. Any entries you made before signing in move into your account when you first sign in.
+
+## How newer things are stored without changing the database
+
+- A **subcategory** is a row in `categories` with `parent_id` set. An entry stores the subcategory's id in `category_id`, and the app finds the parent.
+- A **saved or invested** entry is stored with `type = 'transfer'`, a category, and no `to_account_id`. Saving categories have ids starting with `sv_`.
 
 ## Data model
 
